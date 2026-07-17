@@ -1,0 +1,51 @@
+name: Build Script Clips XML Generator EXE
+
+on:
+  push:
+    branches: ['claude/script-clips-xml-generator-9rqu9u']
+    paths:
+      - 'script-clips-xml-generator/**'
+      - '.github/workflows/build-script-clips-exe.yml'
+  workflow_dispatch: {}
+
+# Minimal permissions
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows-exe:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: script-clips-xml-generator
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Setup Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build EXE
+        run: pyinstaller --noconfirm packaging/ScriptClipsXmlGenerator.spec
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ScriptClipsXmlGenerator-windows-exe
+          path: script-clips-xml-generator/dist/ScriptClipsXmlGenerator.exe
+          if-no-files-found: error
