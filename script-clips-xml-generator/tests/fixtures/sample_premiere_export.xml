@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+    <sequence id="sequence-1">
+        <name>Original Sequence</name>
+        <duration>750</duration>
+        <rate>
+            <timebase>25</timebase>
+            <ntsc>FALSE</ntsc>
+        </rate>
+        <media>
+            <video>
+                <track>
+                    <clipitem id="clipitem-1">
+                        <name>intro_b_roll.mp4</name>
+                        <duration>500</duration>
+                        <rate>
+                            <timebase>25</timebase>
+                            <ntsc>FALSE</ntsc>
+                        </rate>
+                        <start>0</start>
+                        <end>250</end>
+                        <in>0</in>
+                        <out>250</out>
+                        <file id="file-1">
+                            <name>intro_b_roll.mp4</name>
+                            <pathurl>file://localhost/media/intro_b_roll.mp4</pathurl>
+                            <rate>
+                                <timebase>25</timebase>
+                                <ntsc>FALSE</ntsc>
+                            </rate>
+                            <duration>500</duration>
+                            <media>
+                                <video>
+                                    <duration>500</duration>
+                                </video>
+                            </media>
+                        </file>
+                    </clipitem>
+                    <clipitem id="clipitem-2">
+                        <name>interview_01.mov</name>
+                        <duration>900</duration>
+                        <rate>
+                            <timebase>30</timebase>
+                            <ntsc>TRUE</ntsc>
+                        </rate>
+                        <start>250</start>
+                        <end>500</end>
+                        <in>0</in>
+                        <out>900</out>
+                        <file id="file-2">
+                            <name>interview_01.mov</name>
+                            <pathurl>file://localhost/media/interview_01.mov</pathurl>
+                            <rate>
+                                <timebase>30</timebase>
+                                <ntsc>TRUE</ntsc>
+                            </rate>
+                            <duration>900</duration>
+                            <media>
+                                <video>
+                                    <duration>900</duration>
+                                </video>
+                            </media>
+                        </file>
+                    </clipitem>
+                </track>
+            </video>
+        </media>
+    </sequence>
+</xmeml>

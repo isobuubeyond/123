@@ -1,0 +1,8 @@
+# Sample shot list -- lines starting with '#' are comments.
+SECTION: Cold Open
+[00:00:03.000],[00:00:08.000],intro_b_roll.mp4
+[00:00:15.000],[00:00:22.500],interview_01.mov
+
+SECTION: Act 1
+[00:01:00.000],[00:01:10.000],interview_01.mov
+[00:02:00.000],[00:02:12.000],intro_b_roll.mp4
